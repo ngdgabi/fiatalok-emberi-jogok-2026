@@ -13,6 +13,8 @@
     studentName: "",
     studentClass: "",
     completedLessons: [],
+    completedOriginal11: [],
+    original11Notes: {},
     exploredRights: [],
     xp: 0,
     preTest: null,   // { score, total, pct, pillarScores: {}, answers: [], date }
@@ -25,7 +27,10 @@
 
   let state = loadState();
   let currentView = "home";
+  let lessonTrack = "modern6"; // 'modern6' | 'original11'
   let activeLessonId = null;
+  let activeOriginal11Id = null;
+  let original11Reveals = {};
   let rightsFilterGroup = 0;
   let rightsSearch = "";
 
@@ -126,7 +131,9 @@
      ======================================================================== */
   function navigate(view, opts = {}) {
     currentView = view;
+    if (opts.track) lessonTrack = opts.track;
     activeLessonId = opts.lessonId ?? null;
+    activeOriginal11Id = opts.originalId ?? null;
     if (view !== "assessment") activeAssessmentMode = null;
     window.scrollTo({ top: 0, behavior: "smooth" });
     render();
@@ -144,7 +151,13 @@
     if (!root) return;
 
     if (currentView === "home") root.innerHTML = renderHome();
-    else if (currentView === "lessons") root.innerHTML = activeLessonId ? renderLessonDetail(activeLessonId) : renderLessonsIndex();
+    else if (currentView === "lessons") {
+      if (lessonTrack === "original11") {
+        root.innerHTML = activeOriginal11Id ? renderOriginal11Detail(activeOriginal11Id) : renderLessonsIndex();
+      } else {
+        root.innerHTML = activeLessonId ? renderLessonDetail(activeLessonId) : renderLessonsIndex();
+      }
+    }
     else if (currentView === "rights") root.innerHTML = renderRightsAtlas();
     else if (currentView === "assessment") root.innerHTML = renderAssessmentHub();
     else if (currentView === "teacher") root.innerHTML = renderTeacherHub();
@@ -249,11 +262,23 @@
           <h2 class="section-title">A 6 tanórás tanulási út</h2>
           <p class="section-sub">Kattints bármelyik modulra a kisfilmekhez és interaktív játékokhoz!</p>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="EJApp.navigate('teacher')">🖨️ Nyomtatható PDF csomag</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="EJApp.navigate('lessons', { track: 'original11' })">🏛️ Eredeti 11 alkalmas YHRI kézikönyv</button>
+          <button class="btn btn-secondary btn-sm" onclick="EJApp.navigate('teacher')">🖨️ Nyomtatható PDF csomag</button>
+        </div>
       </div>
 
-      <section class="grid-3">
+      <section class="grid-3" style="margin-bottom:24px;">
         ${EJ_DATA.lessons.map(renderLessonCard).join("")}
+      </section>
+
+      <section class="original-edition-banner" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="max-width:680px;">
+          <span class="original-tag" style="margin-bottom:8px;">🏛️ Eredeti YHRI Standard · I–XI. foglalkozás</span>
+          <h3 style="font-size:20px; margin-bottom:4px;">Elérhető a teljes, eredeti 11 alkalmas Tanári Kézikönyv is!</h3>
+          <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Dr. Mary Shuttleworth &amp; Michele Kirkland klasszikus 11 foglalkozása (Claire története, Színes jelvények, John Howard Griffin, Kengurubíróság, Tudor rovat, Konfucius, Lolona, Kreatív műhely, Bemutató, Sikerbeszámoló) – modernizált, beágyazott videókkal és nyomtatható PDF kiadásban.</p>
+        </div>
+        <button class="btn btn-primary" onclick="EJApp.navigate('lessons', { track: 'original11' })">📘 Megnyitás: Eredeti 11 alkalom →</button>
       </section>
     `;
   }
@@ -281,16 +306,214 @@
      VIEW 2: 6 LESSONS INDEX & INTERACTIVE LESSON DETAIL
      ======================================================================== */
   function renderLessonsIndex() {
+    const isOrig = lessonTrack === "original11";
+    const origDone = (state.completedOriginal11 || []).length;
+    const modDone = state.completedLessons.length;
+
+    const switcherHtml = `
+      <div class="track-switcher" role="tablist" aria-label="Tananyag változat választó">
+        <button class="track-btn ${!isOrig ? "active" : ""}" role="tab" aria-selected="${!isOrig}" onclick="EJApp.setLessonTrack('modern6')">
+          <strong>🇭🇺 6 Tanórás Modern Magyar Modul (2026)</strong>
+          <span>6 × 45 perces tömörített, játékosított osztálytermi változat (${modDone}/6 kész)</span>
+        </button>
+        <button class="track-btn ${isOrig ? "active" : ""}" role="tab" aria-selected="${isOrig}" onclick="EJApp.setLessonTrack('original11')">
+          <strong>🏛️ Eredeti YHRI 11 Alkalmas Kézikönyv (Modernizált)</strong>
+          <span>Az eredeti I–XI. foglalkozásos nemzetközi standard kiadás (${origDone}/11 kész)</span>
+        </button>
+      </div>
+    `;
+
+    if (!isOrig) {
+      return `
+        <div class="section-header">
+          <div>
+            <span class="chip" style="margin-bottom:8px;">30 Emberi Jog – 6 × 45 perc (2026)</span>
+            <h1 class="section-title">6 Élményalapú Tanóra</h1>
+            <p class="section-sub">Minden modul tartalmazza a vonatkozó hivatalos kisfilmeket, magyar ifjúsági példákat és azonnali visszajelzéses interaktív gyakorlatot.</p>
+          </div>
+        </div>
+        ${switcherHtml}
+        <section class="grid-2">
+          ${EJ_DATA.lessons.map(renderLessonCard).join("")}
+        </section>
+      `;
+    }
+
+    const meta = EJ_DATA.originalElevenMeta;
     return `
       <div class="section-header">
         <div>
-          <span class="chip" style="margin-bottom:8px;">30 Emberi Jog – 6 × 45 perc</span>
-          <h1 class="section-title">6 Élményalapú Tanóra</h1>
-          <p class="section-sub">Minden modul tartalmazza a vonatkozó hivatalos kisfilmeket, magyar ifjúsági példákat és azonnali visszajelzéses interaktív gyakorlatot.</p>
+          <span class="original-tag" style="margin-bottom:8px;">${esc(meta.badge)}</span>
+          <h1 class="section-title">Eredeti 11 Alkalmas Tanári Kézikönyv (I–XI.)</h1>
+          <p class="section-sub">${esc(meta.authors)} · ${esc(meta.publisher)}</p>
         </div>
+        <a class="btn btn-secondary btn-sm" href="print/Eredeti_YHRI_11_Alkalmas_Tanari_Kezikonyv_Modernizalt_2026.pdf" target="_blank">📄 Eredeti 11 alkalom PDF</a>
+      </div>
+      ${switcherHtml}
+      <div class="original-edition-banner">
+        <strong style="display:block; color:#92400E; margin-bottom:4px;">🏛️ Fontos jelölés – Ez az eredeti 11 alkalmas YHRI kézikönyv modernizált kiadása</strong>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">${esc(meta.note)}</p>
       </div>
       <section class="grid-2">
-        ${EJ_DATA.lessons.map(renderLessonCard).join("")}
+        ${EJ_DATA.originalElevenSessions.map(renderOriginal11Card).join("")}
+      </section>
+    `;
+  }
+
+  function renderOriginal11Card(s) {
+    const done = (state.completedOriginal11 || []).includes(s.id);
+    return `
+      <article class="lesson-card card-interactive" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id} })">
+        <div class="lesson-accent-bar" style="background:${s.color};"></div>
+        <div class="lesson-meta-row">
+          <span class="original-tag">🏛️ Eredeti ${s.roman} alkalom · ${esc(s.range)}</span>
+          <span class="status-badge ${done ? "status-done" : "status-open"}">${done ? "✓ Teljesítve" : esc(s.duration)}</span>
+        </div>
+        <h3 style="font-size:18px;">${s.roman} foglalkozás: ${esc(s.title)}</h3>
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin:0; flex:1;">${esc(s.goal)}</p>
+        <div style="font-size:12.5px; color:var(--ink-muted); background:var(--bg); padding:8px 10px; border-radius:8px;">
+          <strong>Klasszikus elem:</strong> ${esc(s.originalHookTitle)}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); font-size:13.5px; font-weight:700; color:${s.color};">
+          <span>Foglalkozás megnyitása</span>
+          <span>→</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderOriginal11Detail(id) {
+    const s = EJ_DATA.originalElevenSessions.find((x) => x.id === id);
+    if (!s) return renderLessonsIndex();
+    const done = (state.completedOriginal11 || []).includes(s.id);
+    const sessionRights = EJ_DATA.rights.filter((r) => (s.rightsRange || []).includes(r.num));
+    const savedNote = (state.original11Notes && state.original11Notes[s.id]) || "";
+    const revealed = Boolean(original11Reveals[s.id]);
+
+    let videoHtml = "";
+    if (s.video) {
+      videoHtml = `
+        <section class="card" style="margin-bottom:20px;">
+          <span class="chip" style="margin-bottom:8px;">🎬 Modernizált online filmvetítés (DVD helyett)</span>
+          <h3 style="margin-bottom:10px;">${esc(s.video.title)}</h3>
+          <div class="video-frame">
+            ${s.video.type === "youtube"
+              ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.video.id}?rel=0" title="${esc(s.video.title)}" allowfullscreen loading="lazy"></iframe>`
+              : `<video controls playsinline preload="metadata" src="${s.video.url}"></video>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    let interactiveHtml = "";
+    if (s.interactivePrompt) {
+      if (s.interactivePrompt.type === "reveal") {
+        interactiveHtml = `
+          <section class="card" style="margin-bottom:20px; background:var(--bg);">
+            <span class="original-tag" style="margin-bottom:8px;">🧩 Interaktív feldolgozás · Eredeti ${s.roman} foglalkozás</span>
+            <h3 style="font-size:18px; margin-bottom:10px;">${esc(s.interactivePrompt.question)}</h3>
+            ${!revealed
+              ? `<button class="btn btn-primary btn-sm" onclick="EJApp.revealOriginal11(${s.id})">${esc(s.interactivePrompt.buttonLabel)}</button>`
+              : `<div class="feedback-panel feedback-correct"><strong>🏛️ Eredeti tanári kulcs:</strong> ${esc(s.interactivePrompt.revealText)}</div>`
+            }
+          </section>
+        `;
+      } else {
+        interactiveHtml = `
+          <section class="card" style="margin-bottom:20px; background:var(--bg);">
+            <span class="original-tag" style="margin-bottom:8px;">✍️ Interaktív reflexió · Eredeti ${s.roman} foglalkozás</span>
+            <h3 style="font-size:18px; margin-bottom:10px;">${esc(s.interactivePrompt.question)}</h3>
+            <textarea id="origNote_${s.id}" class="textarea-input" rows="3" placeholder="${esc(s.interactivePrompt.placeholder)}">${esc(savedNote)}</textarea>
+            <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:12.5px; color:var(--ink-muted);">${savedNote ? "✓ Elmentve ebben a böngészőben" : "Jegyezd fel a gondolatodat vagy válaszodat!"}</span>
+              <button class="btn btn-primary btn-sm" onclick="EJApp.saveOriginal11Note(${s.id})">💾 Válasz mentése (+15 pont)</button>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    return `
+      <div style="margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="EJApp.navigate('lessons', { track: 'original11' })">← Vissza az eredeti 11 alkalomhoz</button>
+        <div style="display:flex; gap:8px;">
+          ${s.id > 1 ? `<button class="btn btn-ghost btn-sm" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id - 1} })">← ${EJ_DATA.originalElevenSessions[s.id - 2].roman} alkalom</button>` : ""}
+          ${s.id < 11 ? `<button class="btn btn-ghost btn-sm" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id + 1} })">${EJ_DATA.originalElevenSessions[s.id].roman} alkalom →</button>` : ""}
+        </div>
+      </div>
+
+      <div class="original-edition-banner" style="padding:12px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="original-tag">🏛️ EREDETI YHRI 11 ALKALMAS TANÁRI KÉZIKÖNYV · ${s.roman} FOGLALKOZÁS</span>
+        <span style="font-size:12.5px; color:#92400E; font-weight:700;">Dr. Mary Shuttleworth &amp; Michele Kirkland · 2026-os modernizált kiadás</span>
+      </div>
+
+      <section class="card" style="margin-bottom:20px; border-top:6px solid ${s.color};">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span class="chip" style="background:${s.color}18; color:${s.color};">${s.roman} foglalkozás · ${esc(s.range)}</span>
+          <span class="chip chip-amber">⏱️ Eredeti időkeret: ${esc(s.duration)}</span>
+          ${done ? `<span class="chip chip-emerald">✓ Teljesítve</span>` : ""}
+        </div>
+        <h1 style="font-size:27px; margin-bottom:10px;">${s.roman} foglalkozás: ${esc(s.title)}</h1>
+        <p style="font-size:15px; color:var(--ink-secondary); margin-bottom:16px;"><strong>Eredeti cél:</strong> ${esc(s.goal)}</p>
+
+        <div style="background:var(--amber-soft); border-left:4px solid var(--amber); padding:15px; border-radius:12px; margin-bottom:16px;">
+          <strong style="display:block; color:#92400E; margin-bottom:4px;">📖 ${esc(s.originalHookTitle)}</strong>
+          <p style="margin:0; font-size:14.5px; color:var(--ink);">${esc(s.originalHookText)}</p>
+        </div>
+
+        <div style="background:var(--teal-soft); border-left:4px solid var(--teal); padding:14px; border-radius:12px;">
+          <strong style="display:block; color:#0F766E; margin-bottom:4px;">✨ 2026-os modernizált adaptáció</strong>
+          <p style="margin:0; font-size:14px; color:var(--ink-secondary);">${esc(s.modern2026Note)}</p>
+        </div>
+      </section>
+
+      ${videoHtml}
+
+      <section class="card" style="margin-bottom:20px;">
+        <h2 style="font-size:19px; margin-bottom:10px;">🗝️ Eredeti kulcsszavak &amp; óramenet</h2>
+        <div class="grid-2" style="margin-bottom:16px;">
+          ${s.keywords.map((k) => `
+            <div style="background:var(--bg); padding:12px 14px; border-radius:10px; border:1px solid var(--border);">
+              <strong style="color:${s.color};">${esc(k.term)}:</strong>
+              <span style="font-size:13.5px; color:var(--ink-secondary);">${esc(k.def)}</span>
+            </div>
+          `).join("")}
+        </div>
+        <table class="schedule-table">
+          <thead><tr><th style="width:18%;">Időkeret</th><th style="width:28%;">Eredeti szakasz</th><th>Leírás és tanári lépések</th></tr></thead>
+          <tbody>
+            ${s.schedule.map(([t, st, desc]) => `<tr><td><strong>${esc(t)}</strong></td><td><strong>${esc(st)}</strong></td><td>${esc(desc)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </section>
+
+      ${sessionRights.length > 0 ? `
+        <section class="card" style="margin-bottom:20px;">
+          <h2 style="font-size:19px; margin-bottom:6px;">🎬 Kapcsolódó hivatalos kisfilmek (${esc(s.range)})</h2>
+          <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:14px;">A régi DVD helyett kattints bármelyik jogra a beágyazott magyar kisfilm azonnali lejátszásához!</p>
+          <div class="rights-grid">
+            ${sessionRights.map((r) => renderRightMiniCard(r, s.color)).join("")}
+          </div>
+        </section>
+      ` : ""}
+
+      ${interactiveHtml}
+
+      <section class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; background:var(--primary-soft); border-color:#BFDBFE;">
+        <div>
+          <h3 style="font-size:18px; color:var(--primary);">${done ? `🎉 Az eredeti ${s.roman} foglalkozás teljesítve!` : `Elvégezted az eredeti ${s.roman} foglalkozást?`}</h3>
+          <p style="font-size:14px; color:var(--ink-secondary); margin:4px 0 0;">Jelöld teljesítettnek, vagy lépj tovább a következő foglalkozásra!</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn ${done ? "btn-secondary" : "btn-emerald"}" onclick="EJApp.toggleOriginal11Complete(${s.id})">
+            ${done ? "✓ Teljesítve (visszavonás)" : "✓ Foglalkozás teljesítése (+35 pont)"}
+          </button>
+          ${s.id < 11
+            ? `<button class="btn btn-primary" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id + 1} })">Következő: ${EJ_DATA.originalElevenSessions[s.id].roman} alkalom →</button>`
+            : `<button class="btn btn-primary" onclick="EJApp.startAssessment('post')">🏆 Záró mérés &amp; Oklevél →</button>`
+          }
+        </div>
       </section>
     `;
   }
@@ -1032,45 +1255,61 @@
         </div>
       </div>
 
-      <section class="grid-3" style="margin-bottom:28px;">
+      <section class="grid-2" style="margin-bottom:28px;">
         <article class="card" style="display:flex; flex-direction:column; gap:12px;">
-          <img src="assets/student_workbook_cover.jpg" alt="Diák Munkafüzet borító" style="border-radius:12px; aspect-ratio:3/4; object-fit:cover;">
-          <span class="chip">1. Kiadvány · A4 Nyomtatható</span>
+          <img src="assets/student_workbook_cover.jpg" alt="Diák Munkafüzet borító" style="border-radius:12px; aspect-ratio:16/10; object-fit:cover; object-position:center 60%;">
+          <span class="chip">1. Kiadvány · A4 Nyomtatható (22 oldal)</span>
           <h3 style="font-size:19px;">Diák Munkafüzet 2026</h3>
           <p style="font-size:14px; color:var(--ink-secondary); flex:1;">Mai magyar fiatalkonform tananyag, 30 emberi jog, 1948 idővonal, UNITED dalszöveg + papírrepülő + fogadalom, feladatlapok és oklevél.</p>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-primary btn-sm" href="print/Fiatalok_Emberi_Jogok_Diak_Munkafuzet_2026.pdf" target="_blank">📄 Nyomtatható PDF megnyitása</a>
-            <a class="btn btn-secondary btn-sm" href="print/diak-munkafuzet.html" target="_blank">🌐 HTML előnézet / nyomtatás</a>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-primary btn-sm" href="print/Fiatalok_Emberi_Jogok_Diak_Munkafuzet_2026.pdf" target="_blank">📄 PDF megnyitása</a>
+            <a class="btn btn-secondary btn-sm" href="print/diak-munkafuzet.html" target="_blank">🌐 HTML nyomtatás</a>
           </div>
         </article>
 
         <article class="card" style="display:flex; flex-direction:column; gap:12px;">
-          <img src="assets/teacher_guide_cover.jpg" alt="Pedagógus Kézikönyv borító" style="border-radius:12px; aspect-ratio:3/4; object-fit:cover;">
-          <span class="chip chip-violet">2. Kiadvány · A4 Végleges</span>
-          <h3 style="font-size:19px;">Pedagógus Kézikönyv 2026</h3>
-          <p style="font-size:14px; color:var(--ink-secondary); flex:1;">A 6 × 45 perces óratervek percre bontva + YHRI 11 alkalmas bővítési eszköztár (Kengurubíróság, Tudor, példaképek), NAT 2020/2026 és mérés-értékelés.</p>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-primary btn-sm" href="print/Fiatalok_Emberi_Jogok_Pedagogus_Kezikonyv_2026.pdf" target="_blank">📄 Nyomtatható PDF megnyitása</a>
-            <a class="btn btn-secondary btn-sm" href="print/pedagogus-kezikonyv.html" target="_blank">🌐 HTML előnézet / nyomtatás</a>
+          <img src="assets/teacher_guide_cover.jpg" alt="Pedagógus Kézikönyv borító" style="border-radius:12px; aspect-ratio:16/10; object-fit:cover; object-position:center 55%;">
+          <span class="chip chip-violet">2. Kiadvány · 6 Tanórás Végleges (13 oldal)</span>
+          <h3 style="font-size:19px;">Pedagógus Kézikönyv 2026 (6 órás modul)</h3>
+          <p style="font-size:14px; color:var(--ink-secondary); flex:1;">A 6 × 45 perces magyar gyakorlati óratervek percre bontva, NAT 2020/2026 mátrix, megoldókulcs, gyermekvédelmi protokoll és szójegyzék.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-primary btn-sm" href="print/Fiatalok_Emberi_Jogok_Pedagogus_Kezikonyv_2026.pdf" target="_blank">📄 PDF megnyitása</a>
+            <a class="btn btn-secondary btn-sm" href="print/pedagogus-kezikonyv.html" target="_blank">🌐 HTML nyomtatás</a>
           </div>
         </article>
 
-        <article class="card" style="display:flex; flex-direction:column; gap:12px;">
-          <div style="border-radius:12px; aspect-ratio:3/4; background:linear-gradient(135deg, #1E40AF 0%, #0D9488 55%, #D97706 100%); color:#FFF; padding:24px; display:flex; flex-direction:column; justify-content:space-between;">
-            <span class="pilot-pill">✂️ 6 × 5 színes kártya</span>
+        <article class="card" style="display:flex; flex-direction:column; gap:12px; border:1.5px solid #F59E0B; background:linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);">
+          <div style="border-radius:12px; aspect-ratio:16/10; background:linear-gradient(135deg, #92400E 0%, #1E3A8A 100%); color:#FFF; padding:18px; display:flex; flex-direction:column; justify-content:space-between;">
+            <span class="pilot-pill">🏛️ EREDETI YHRI STANDARD · I–XI. ALKALOM</span>
             <div>
-              <div style="font-size:46px; font-weight:800; line-height:1;">30</div>
-              <div style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-top:6px;">Kivágható Emberi Jog Kártya</div>
-              <p style="color:rgba(255,255,255,0.88); font-size:13.5px; margin-top:8px;">6 színcsoportban, vágójelekkel, modern ikonokkal és a 6. óra csoportfeladataihoz optimalizálva.</p>
+              <div style="font-family:var(--font-display); font-size:21px; font-weight:800;">Eredeti 11 Alkalmas Tanári Kézikönyv</div>
+              <div style="font-size:12.5px; opacity:0.9; margin-top:4px;">Dr. Mary Shuttleworth &amp; Michele Kirkland · 2026-os modernizált kiadás</div>
             </div>
-            <div style="font-size:12px; opacity:0.85;">A4 nyomtatható · 5 oldal</div>
           </div>
-          <span class="chip chip-emerald">3. Kiadvány · Kártyacsomag</span>
+          <span class="original-tag" style="align-self:flex-start;">3. Kiadvány · Eredeti 11 alkalom (Modernizált)</span>
+          <h3 style="font-size:19px;">Eredeti YHRI 11 Alkalmas Kézikönyv (Modernizált)</h3>
+          <p style="font-size:14px; color:var(--ink-secondary); flex:1;">Az eredeti I–XI. foglalkozás teljes, modernizált kiadása (Claire, Jelvények, John Howard Griffin, Kengurubíróság, Tudor, Konfucius, Lolona, Kreatív műhely, Bemutató, Sikerbeszámoló) online videólinkekkel.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="EJApp.navigate('lessons', { track: 'original11' })">💻 Online interaktív nézet</button>
+            <a class="btn btn-secondary btn-sm" href="print/Eredeti_YHRI_11_Alkalmas_Tanari_Kezikonyv_Modernizalt_2026.pdf" target="_blank">📄 PDF megnyitása</a>
+            <a class="btn btn-secondary btn-sm" href="print/eredeti-11-alkalmas-kezikonyv.html" target="_blank">🌐 HTML</a>
+          </div>
+        </article>
+
+        <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="border-radius:12px; aspect-ratio:16/10; background:linear-gradient(135deg, #1E40AF 0%, #0D9488 55%, #D97706 100%); color:#FFF; padding:18px; display:flex; flex-direction:column; justify-content:space-between;">
+            <span class="pilot-pill">✂️ 6 × 5 színes kártya · 5 A4 oldal</span>
+            <div>
+              <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">30 Kivágható Emberi Jog Kártya</div>
+              <div style="font-size:12.5px; opacity:0.9; margin-top:4px;">Színkódolt csoportok, vágójelek, 2026-os példák és 6. órai kérdések</div>
+            </div>
+          </div>
+          <span class="chip chip-emerald">4. Kiadvány · Kártyacsomag (5 oldal)</span>
           <h3 style="font-size:19px;">30 Kivágható Kártya (A4)</h3>
           <p style="font-size:14px; color:var(--ink-secondary); flex:1;">Azonnal nyomtatható, laminálható tantermi kártyák mind a 30 emberi joghoz, csoportbontó színkóddal és kérdésekkel.</p>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-primary btn-sm" href="print/30_Emberi_Jog_Kivaghato_Kartyak_A4.pdf" target="_blank">📄 Nyomtatható PDF megnyitása</a>
-            <a class="btn btn-secondary btn-sm" href="print/30-emberi-jog-kartyak.html" target="_blank">🌐 HTML előnézet / nyomtatás</a>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-primary btn-sm" href="print/30_Emberi_Jog_Kivaghato_Kartyak_A4.pdf" target="_blank">📄 PDF megnyitása</a>
+            <a class="btn btn-secondary btn-sm" href="print/30-emberi-jog-kartyak.html" target="_blank">🌐 HTML nyomtatás</a>
           </div>
         </article>
       </section>
@@ -1140,6 +1379,41 @@
         state.completedLessons.splice(idx, 1);
         saveState();
       }
+      render();
+    },
+
+    setLessonTrack(track) {
+      lessonTrack = track;
+      activeLessonId = null;
+      activeOriginal11Id = null;
+      render();
+    },
+
+    toggleOriginal11Complete(id) {
+      if (!Array.isArray(state.completedOriginal11)) state.completedOriginal11 = [];
+      const idx = state.completedOriginal11.indexOf(id);
+      if (idx === -1) {
+        state.completedOriginal11.push(id);
+        addXp(35);
+      } else {
+        state.completedOriginal11.splice(idx, 1);
+        saveState();
+      }
+      render();
+    },
+
+    revealOriginal11(id) {
+      original11Reveals[id] = true;
+      addXp(10);
+      render();
+    },
+
+    saveOriginal11Note(id) {
+      if (!state.original11Notes) state.original11Notes = {};
+      const val = document.getElementById(`origNote_${id}`)?.value.trim() || "";
+      state.original11Notes[id] = val;
+      addXp(15);
+      saveState();
       render();
     },
 

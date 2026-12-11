@@ -789,6 +789,100 @@ button, input, textarea, select { font-family: inherit; }
   border-color: var(--ink);
 }
 
+/* Segmented Curriculum Switcher (6-lesson 2026 vs. Original 11-session YHRI) */
+.track-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.track-btn {
+  border: 1.5px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-btn strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+.track-btn span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.track-btn.active {
+  background: var(--surface);
+  border-color: var(--primary-bright);
+  box-shadow: var(--shadow-xs);
+}
+
+.track-btn.active strong { color: var(--primary); }
+
+.original-edition-banner {
+  background: linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 100%);
+  border: 1.5px solid #F59E0B;
+  border-left: 6px solid #D97706;
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.original-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.schedule-table th, .schedule-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.schedule-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--bg);
+}
+
+@media (max-width: 680px) {
+  .track-switcher { grid-template-columns: 1fr; }
+}
+
 /* ==========================================================================
    100-POINT SOCIETY BUILDER & DOMINOES & NEW COUNTRY
    ========================================================================== */

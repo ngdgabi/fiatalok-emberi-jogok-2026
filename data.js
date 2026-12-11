@@ -849,5 +849,337 @@ window.EJ_DATA = {
       contact: "emberijogokert.hu · jogsegelyszolgalat",
       desc: "Ingyenes oktatóanyagok, 30 kisfilm, pedagógus képzések és emberi jogi tájékoztatás."
     }
+  ],
+
+  // =========================================================================
+  // EREDETI YHRI 11 ALKALMAS TANÁRI KÉZIKÖNYV (I–XI. foglalkozás)
+  // Dr. Mary Shuttleworth & Michele Kirkland (2005, 2009, 2012)
+  // Magyar kiadás: Egy Toleránsabb Világért Alapítvány – 2026-os modernizált változat
+  // =========================================================================
+  originalElevenMeta: {
+    badge: "🏛️ EREDETI YHRI 11 ALKALMAS KÉZIKÖNYV · 2026-OS MODERNIZÁLT KIADÁS",
+    authors: "Youth for Human Rights International – Dr. Mary Shuttleworth & Michele Kirkland",
+    publisher: "Egy Toleránsabb Világért Alapítvány (Fiatalok az Emberi Jogokért Magyarország)",
+    note: "Ez a nézet az eredeti, 168 oldalas magyar Tanári kézikönyv mind a 11 foglalkozását (I–XI.) változatlan szakmai szerkezetben és tartalommal őrzi meg – a régi DVD- és CD-hivatkozásokat 2026-os beágyazott online videókra és modern magyar tantermi tippekre frissítve."
+  },
+
+  originalElevenSessions: [
+    {
+      id: 1,
+      roman: "I.",
+      duration: "45 perc",
+      range: "Bevezetés",
+      title: "Az emberi jogok története",
+      color: "#1E40AF",
+      goal: "Az „emberi jogok” meghatározása, és annak tisztázása, hogy ezek ma mit jelentenek számunkra. A téma általános bemutatása és az érdeklődés felkeltése.",
+      keywords: [
+        { term: "emberi jogok", def: "Azok az alapvető szabadságok és jogosultságok, amelyek minden embert születésétől fogva megilletnek." },
+        { term: "egyetemes", def: "Minden egyes emberre vonatkozó, bárhol a világon, kivétel nélkül." }
+      ],
+      originalHookTitle: "Figyelemfelkeltés & Főfilm (Az emberi jogok története)",
+      originalHookText: "Kezdjük azzal a kérdéssel: „Mit jelentenek nektek az emberi jogok?” Ezután vetítsük le a 9:30 perces „Az emberi jogok története / Mik az emberi jogok?” című filmet, majd beszélgessünk róla, és rögzítsük a kulcsfogalmakat kiscsoportban.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "Ötletbörze: Mi jut eszetekbe az „emberi jogok” kifejezésről?"],
+        ["10 perc", "Filmvetítés", "„Az emberi jogok története / Mik az emberi jogok?” (9:30) levetítése."],
+        ["15 perc", "A téma megvitatása", "Miért volt szükség 1948-ban egy közös nemzetközi nyilatkozatra? Mi maradt meg legjobban a filmből?"],
+        ["15 perc", "Csoporttevékenység", "Kiscsoportos fogalomalkotás és közös bemutatás (papíron vagy táblán)."]
+      ],
+      modern2026Note: "DVD-lejátszó helyett a hivatalos YouTube főfilm (w3lfABnEXGE) egy kattintással indul közvetlenül ezen az oldalon. A 192 ENSZ-tagállam adatot 2026-ban 193-ra frissítettük.",
+      video: { type: "youtube", id: "w3lfABnEXGE", title: "Az emberi jogok története / Mik az emberi jogok? (9:30)" },
+      rightsRange: [],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti I. foglalkozás – Bemelegítő kérdés: Ha 1 mondatban kellene elmagyaráznod egy 10 évesnek, mi az az emberi jog, mit mondanál?",
+        placeholder: "Írd le a saját definíciódat..."
+      }
+    },
+    {
+      id: 2,
+      roman: "II.",
+      duration: "45 perc",
+      range: "ENSZ 1948 & Aktivizmus",
+      title: "Emberi jogok: Bevezetés",
+      color: "#2563EB",
+      goal: "Jobban megismertetni a tanulókkal az Emberi Jogok Egyetemes Nyilatkozatát, és ráébreszteni őket arra, hogy a fiatalok – így ők maguk is – képesek változást előidézni az emberi jogok területén.",
+      keywords: [
+        { term: "aktivista", def: "Olyan személy, aki aktívan támogat egy nemes ügyet, vagy kiáll mások jogai mellett." },
+        { term: "ENSZ", def: "Egyesült Nemzetek Szervezete – 193 tagállam közös nemzetközi szervezete a békéért és az emberi jogokért." }
+      ],
+      originalHookTitle: "Eredeti történet: Claire, a tizenéves aktivista & Eleanor Roosevelt",
+      originalHookText: "Claire tizenéves emberi jogi aktivistaként barátaival öt napon át biciklizett végig Los Angelesen, iskolásokat és vezetőket megismertetve a 30 emberi joggal, majd az ENSZ New York-i központjában is felszólalt. Ezt követi Eleanor Roosevelt életének és híres 1948-as idézetének („Hol kezdődnek hát az egyetemes emberi jogok? Kicsiny, otthonunkhoz közeli helyeken…”) feldolgozása.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "Claire történetének felolvasása (térképen megmutatva az érintett helyszíneket)."],
+        ["10 perc", "Kulcsszavak", "Az „aktivista”, „ENSZ” és „nyilatkozat” fogalmak közös tisztázása példákkal."],
+        ["10 perc", "Felolvasás", "A „Mik az emberi jogok?” füzet bevezetőjének közös elolvasása."],
+        ["10 perc", "A téma megvitatása", "Hogyan tud egy mai magyar tizenéves kiállni másokért a saját iskolájában?"],
+        ["10 perc", "Eleanor Roosevelt", "„Mrs. Roosevelt így nyilatkozott az emberi jogokról” idézet és szemléltetés."]
+      ],
+      modern2026Note: "Eleanor Roosevelt „otthonunkhoz közeli kis helyek” gondolata 2026-ban az osztálycsoportos chatre, a DÖK-re és a közösségi médiára is kiterjed.",
+      rightsRange: [],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti II. foglalkozás – Eleanor Roosevelt munkalap: Melyik az a „kicsiny, otthonodhoz közeli hely” (iskola, edzés, chatcsoport), ahol szerinted a legtöbbet számítanak az emberi jogok?",
+        placeholder: "Írd le röviden, hol és miért..."
+      }
+    },
+    {
+      id: 3,
+      roman: "III.",
+      duration: "45 perc",
+      range: "1. jog",
+      title: "Az 1. emberi jog: Szabadok és egyenlők",
+      color: "#0284C7",
+      goal: "Segíteni a diákoknak megérteni, mit jelent az, hogy „Mindannyian szabadnak és egyenlőnek születtünk”, valamint tiszteletben tartani a különbözőségeket.",
+      keywords: [
+        { term: "szabad", def: "Úgy gondolkodhat és cselekedhet, ahogyan szeretne, mások jogtalan kényszere nélkül, mások jogait tisztelve." },
+        { term: "egyenlő", def: "Másokkal teljesen megegyező emberi értékkel, méltósággal és jogokkal rendelkező." }
+      ],
+      originalHookTitle: "Eredeti klasszikus játék: A színes geometriai „jelvények”",
+      originalHookText: "Minden diák kap egy különböző színű és formájú papírjelvényt, amelyre 2 perc alatt saját egyedi mintát vagy szót rajzol, majd kitűzi magára. A játék során megfigyelik: bár minden jelvény (és minden ember) különböző, az értékük egyenlő. Ezt követi a „…szabadok és egyenlők…” tanulói kérdőív, a UNITED részlet és az 1. kisfilm.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "Színes geometriai jelvények elkészítése és kitűzése (játékos rejtélyként)."],
+        ["5 perc", "Kulcsszavak", "A „szabad” és „egyenlő” fogalmak meghatározása hétköznapi példákkal."],
+        ["2 perc", "Felolvasás", "Az 1. emberi jog hivatalos rövidített szövegének közös olvasása."],
+        ["13 perc", "A téma megvitatása", "Miért jó, hogy nem vagyunk egyformák? Mitől leszünk mégis egyenlők?"],
+        ["15 perc", "Demonstráció & Csoportmunka", "„…szabadok és egyenlők…” kérdőív és közös reflexió a jelvényes játékra."],
+        ["5 perc", "Filmvetítés", "Az 1. emberi jog hivatalos 1 perces kisfilmjének levetítése."]
+      ],
+      modern2026Note: "A 2026-os adaptációban az 1. jog kisfilmje beágyazva indul lent, és kiegészíthető a diákok digitális „avatar / profil” egyediségével való párhuzammal.",
+      rightsRange: [1],
+      interactivePrompt: {
+        type: "reveal",
+        question: "Eredeti III. foglalkozás – Jelvényes játék tanulsága: Miért kéri az eredeti kézikönyv, hogy a diákok saját mintát rajzoljanak a különböző formájú jelvényeikre?",
+        buttonLabel: "💡 Eredeti tanári kulcs megnyitása",
+        revealText: "Mert minden ember egyszerre rendelkezik közös tulajdonságokkal (azonos emberi méltóság és jogok) és megismételhetetlen egyediséggel. Az egyenlőség NEM egyformaságot jelent, hanem egyenlő emberi értéket!"
+      }
+    },
+    {
+      id: 4,
+      roman: "IV.",
+      duration: "50 perc",
+      range: "2–5. jog",
+      title: "A 2–5. emberi jog és a problémamegoldás",
+      color: "#0D9488",
+      goal: "Segíteni a diákoknak megtanulni az Emberi Jogok Egyetemes Nyilatkozatának 2–5. pontjait, valamint megérteni, hogyan segít az előítéletek felismerése és a megértés a konfliktusok megoldásában.",
+      keywords: [
+        { term: "megkülönböztetés (diszkrimináció)", def: "Hátrányos bánásmód valakivel szemben a származása, neme, vallása, nyelve vagy más tulajdonsága miatt." },
+        { term: "rabszolgaság / kínzás", def: "Emberi méltóságot súlyosan sértő kényszermunka, illetve testi-lelki bántalmazás és megalázás." }
+      ],
+      originalHookTitle: "Eredeti klasszikus feladvány: John Howard Griffin (8 tény)",
+      originalHookText: "A tanár felolvas 8 tényt John Howard Griffinről (1920, Texas; Sepia afroamerikai magazin riportere; nem engedték be éttermekbe a megjelenése miatt; Mexikóba költözött), és megkérdezi az osztályt: melyik népcsoporthoz tartozott? A legtöbben tévesen tippelnek – az óra végén kiderül az igazság! Ezután jönnek a 2–5. kisfilmek és a „Te vagy a problémamegoldó” kiscsoportos esetek.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "John Howard Griffin 8 adatának felolvasása – tippelés előítéletek nyomán."],
+        ["10 perc", "Kulcsszavak", "Megkülönböztetés, rabszolgaság, kínzás és biztonság fogalmainak tisztázása."],
+        ["10 perc", "Olvasás & 2–5. kisfilmek", "A 2–5. emberi jog szövegének elolvasása és a 4 egyperces kisfilm levetítése."],
+        ["20 perc", "Megvitatás & Csoportmunka", "„Te vagy a problémamegoldó” valós élethelyzetek feldolgozása kiscsoportban."],
+        ["5 perc", "Leleplezés", "John Howard Griffin valódi történetének felolvasása – az előítéletek tanulsága."]
+      ],
+      modern2026Note: "A „Te vagy a problémamegoldó” gyakorlat 2026-ban kiválóan kiegészíthető online zaklatás (cyberbullying) és diákmunka-visszaélés példákkal, a 2–5. kisfilmek pedig innen azonnal lejátszhatók.",
+      rightsRange: [2, 3, 4, 5],
+      interactivePrompt: {
+        type: "reveal",
+        question: "Eredeti IV. foglalkozás – John Howard Griffin rejtélye: 1920-ban született Texasban, afroamerikai magazinnak írt, és nem engedték be egyes éttermekbe a bőrszíne miatt. Melyik népcsoporthoz tartozott?",
+        buttonLabel: "🔍 Megoldás felfedése (eredeti kézikönyv)",
+        revealText: "John Howard Griffin FEHÉR bőrű amerikai újságíró volt, aki 1959-ben orvosi kezeléssel ideiglenesen sötétebbre festette a bőrét, hogy saját bőrén tapasztalja meg és dokumentálja a faji megkülönböztetést (Black Like Me). Tanulság: a feltételezéseink és előítéleteink félrevezethetnek minket!"
+      }
+    },
+    {
+      id: 5,
+      roman: "V.",
+      duration: "45 perc",
+      range: "6–11. jog",
+      title: "A 6–11. emberi jog – Kengurubíróság",
+      color: "#0F766E",
+      goal: "Megtanítani a diákoknak a 6–11. pontot, és megértetni velük, hogy a törvények és a tisztességes jogi eljárások biztosítják az emberi jogokat, míg ezek hiánya önkényhez vezet.",
+      keywords: [
+        { term: "kengurubíróság", def: "Olyan látszatbíróság vagy elfogult eljárás, ahol figyelmen kívül hagyják a törvényeket és a bizonyítékokat, az ítélet pedig előre eldöntött." },
+        { term: "ártatlanság vélelme", def: "Mindenki ártatlannak tekintendő, amíg bűnösségét pártatlan eljárásban bizonyítékokkal nem igazolják." }
+      ],
+      originalHookTitle: "Eredeti játék: Kengurubíróság-definíció szavazás & Próbaper",
+      originalHookText: "A tanár felírja a táblára: „Kengurubíróság”. Minden diák 1 perc alatt kitalál egy hihető definíciót, majd szavaznak, melyik hangzik a legigazibbnak – utána jön a valódi jelentés! A 6–11. kisfilmek után a „Letartóztatási és tárgyalási szereposztás” alapján eljátsszák a különbséget a kengurubíróság és a tisztességes bíróság között.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "„Kengurubíróság” fogalomkitaláló és szavazós játék."],
+        ["20 perc", "Kulcsszavak & 6–11. kisfilmek", "A 6–11. jog felolvasása és a 6 hivatalos kisfilm levetítése."],
+        ["15 perc", "Csoporttevékenység", "Próbaper eljátszása a szereposztás alapján (önkényes vs. tisztességes tárgyalás)."],
+        ["5 perc", "A téma megvitatása", "Miért elengedhetetlen a független bíró és az ártatlanság vélelme a mindennapokban is?"]
+      ],
+      modern2026Note: "A klasszikus „Kengurubíróság” játék tökéletes párja a 6 órás modul 2. óráján szereplő „Ki vitte el a telefont?” iskolai mini-tárgyalásának – 2026-ban az online „népítélet” jelenségével is összeköthető.",
+      rightsRange: [6, 7, 8, 9, 10, 11],
+      interactivePrompt: {
+        type: "reveal",
+        question: "Eredeti V. foglalkozás – Szerinted honnan ered a „kengurubíróság” (kangaroo court) kifejezés?",
+        buttonLabel: "⚖️ Eredeti Kengurubíróság-ismertető megnyitása",
+        revealText: "A 19. századi amerikai határvidékről ered, ahol rögtönzött, törvénytelen eljárásokban „átugrálták” (mint egy kenguru) a bizonyítékokat és a védelem jogát, és előre eldöntött ítéleteket hoztak. Pontosan ez ellen véd a 9., 10. és 11. emberi jog!"
+      }
+    },
+    {
+      id: 6,
+      roman: "VI.",
+      duration: "48 perc",
+      range: "12–18. jog",
+      title: "A 12–18. emberi jog – Tudor tanácsadó rovat",
+      color: "#7C3AED",
+      goal: "Hozzásegíteni a diákokat a 12–18. emberi jog (magánélet, szabad mozgás, menedék, állampolgárság, család, tulajdon, gondolat- és vallásszabadság) mélyebb megértéséhez.",
+      keywords: [
+        { term: "magánélet", def: "A személyes tér, levelezés, üzenetek, otthon és jó hírnév védelme." },
+        { term: "menedékjog / állampolgárság", def: "Biztonságos ország keresésének joga üldöztetés esetén, illetve hivatalos tartozás egy országhoz." }
+      ],
+      originalHookTitle: "Eredeti levél: „Tisztelt Tudor! A bátyám elolvasta a naplómat…”",
+      originalHookText: "A diákok a bölcs „Tudor” tanácsadó szerepébe bújnak, és 5 perc alatt választ írnak „Akit Figyel a Bátyja” levelére, akinek a bátyja engedély nélkül belopózott a szobájába és elolvasta a naplóját, mondván „a te érdekedben tettem”. Ezután megnézik a 12–18. kisfilmeket és csoportos feldolgozást végeznek.",
+      schedule: [
+        ["10 perc", "Figyelemfelkeltés (Tudor)", "A naplós olvasói levél felolvasása, 5 perces válaszírás és felolvasás."],
+        ["23 perc", "Kulcsszavak & 12–18. kisfilmek", "A 12–18. jog áttekintése és a 7 egyperces kisfilm levetítése."],
+        ["15 perc", "Csoporttevékenység", "Kiscsoportos elemzés: hogyan működnek a 12–18. jogok a mindennapi életben?"]
+      ],
+      modern2026Note: "2026-ban a „napló” tökéletes digitális megfelelője a lezáratlan telefon vagy privát chat. Érdemes itt is hangsúlyozni a különbséget a testvéri/társi kutakodás (12. jog sérelme) és a felelős szülői biztonsági gondoskodás között!",
+      rightsRange: [12, 13, 14, 15, 16, 17, 18],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti VI. foglalkozás – Legyél te Tudor! Mit válaszolnál „Akit Figyel a Bátyja” levelére (akinek a bátyja engedély nélkül elolvasta a naplóját / telefonját)?",
+        placeholder: "Kedves Akit Figyel a Bátyja! A 12. emberi jog alapján..."
+      }
+    },
+    {
+      id: 7,
+      roman: "VII.",
+      duration: "65 perc (2 óra)",
+      range: "19–25. jog",
+      title: "A 19–25. emberi jog – Vélemény és társadalom",
+      color: "#EA580C",
+      goal: "Segíteni a diákoknak megismerni az Emberi Jogok Egyetemes Nyilatkozatának 19–25. cikkét, és nyitottabbá válni mások véleményének meghallgatására.",
+      keywords: [
+        { term: "cenzor / cenzúra", def: "Olyan személy vagy hatalmi eljárás, amely eltiltja vagy megsemmisíti a mások számára nem kívánatos gondolatokat, könyveket vagy híreket." },
+        { term: "demokrácia / szociális biztonság", def: "A közügyekben való szabad részvétel, valamint a rászorulókat támogató közösségi védőháló." }
+      ],
+      originalHookTitle: "Eredeti történet: Csin Si Huang császár és Konfucius könyvei (Kr. e. 213)",
+      originalHookText: "A tanár felolvassa, hogyan égettette el Csin Si Huang kínai császár Kr. e. 213-ban Konfucius könyveit, mert félt attól, hogy a tanult, szabadon gondolkodó emberek kritizálják majd a hatalmát. „Ki gondolja úgy, hogy könyvégetés vagy cenzúra csak régen történt?” – innen indul a 19–25. jog kisfilmjeinek feldolgozása és a 25 perces csoportos nézőpont-gyakorlat.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "Csin Si Huang és Konfucius története + kézfeltartásos kérdés a cenzúráról."],
+        ["35 perc", "Kulcsszavak & 19–25. kisfilmek", "A 19–25. cikkely elolvasása és a 7 hivatalos kisfilm közös megbeszélése."],
+        ["25 perc", "Csoporttevékenység", "Különböző nézőpontok meghallgatása, közösségi és szociális jogok szerepjátéka."]
+      ],
+      modern2026Note: "A 65 perces eredeti foglalkozás két 45 perces magyar tanórára is bontható, vagy kombinálható a modern 4. óra 100 pontos társadalomtervező szimulátorával és a magyar diákmunka szabályaival (23. jog).",
+      rightsRange: [19, 20, 21, 22, 23, 24, 25],
+      interactivePrompt: {
+        type: "reveal",
+        question: "Eredeti VII. foglalkozás – Miért félt Csin Si Huang császár Konfucius tanításaitól és az oktatástól?",
+        buttonLabel: "📜 Történelmi tanulság megnyitása",
+        revealText: "Mert a szabad gondolkodás (18–19. jog) és az oktatás (26. jog) képessé teszi az embereket arra, hogy felismerjék az igazságtalanságot és felelősen kérdezzenek. 2026-ban ugyanezért kulcsfontosságú a kritikus médiaértés és a szabad, de tiszteletteljes véleménycsere."
+      }
+    },
+    {
+      id: 8,
+      roman: "VIII.",
+      duration: "55 perc",
+      range: "26–30. jog",
+      title: "A 26–30. emberi jog – Lolona története",
+      color: "#D97706",
+      goal: "Segíteni a diákoknak a 26–30. pont megismerésében, és megérteni, mit tehetnek konkrétan azért, hogy mások is élhessenek az emberi jogaikkal.",
+      keywords: [
+        { term: "szerzői jog", def: "A saját szellemi alkotások (írás, rajz, zene, kód, videó) jogi védelme." },
+        { term: "kötelesség / felelősség", def: "Aktív törődés a közösségünkkel és mások emberi jogainak tiszteletben tartása." }
+      ],
+      originalHookTitle: "Eredeti igaz történet: Lolona (Madagaszkár – ENSZ program)",
+      originalHookText: "Lolona 30 éves koráig nem tudott írni, olvasni és számolni; családi halászati vállalkozása veszteséges volt. Hetente kétszer 2,5 órát gyalogolt oda-vissza egy ENSZ által támogatott felnőttoktatási programba, két hónap alatt megtanult írni-olvasni, és 70 szomszédjával együtt megváltoztatta egész falujuk jövőjét. Ezt követi a 26–30. kisfilm, az „Amit bárki megtehet az emberi jogokért” lista és a 20 perces fogalmazás.",
+      schedule: [
+        ["5 perc", "Figyelemfelkeltés", "Madagaszkár megkeresése a térképen + Lolona igaz történetének felolvasása."],
+        ["30 perc", "Kulcsszavak & 26–30. kisfilmek", "Az utolsó 5 emberi jog elolvasása, kisfilmjeinek vetítése és megbeszélése."],
+        ["20 perc", "Fogalmazás & Cselekvés", "„Amit bárki megtehet az emberi jogokért” kiosztása és személyes terv megírása."]
+      ],
+      modern2026Note: "A 27. jognál a 2005-ös „CD-másolás” példát 2026-ban streamingre, TikTok/YouTube tartalmakra és mesterséges intelligenciával (AI) készült alkotásokra frissítettük.",
+      rightsRange: [26, 27, 28, 29, 30],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti VIII. foglalkozás – Fogalmazási gondolatindító: Lolona története után mit gondolsz, miben változtatja meg egy fiatal életét a 26. jog (oktatás) és a 29. jog (felelősség)?",
+        placeholder: "Írd le 2–3 mondatban..."
+      }
+    },
+    {
+      id: 9,
+      roman: "IX.",
+      duration: "55 perc",
+      range: "Kreatív projekt",
+      title: "Az emberi jogok kreatív feldolgozása",
+      color: "#9333EA",
+      goal: "Egy saját kreatív projekt elkészítésével elmélyíteni a diákokban a 30 emberi jog megértését és az irántuk érzett személyes felelősséget.",
+      keywords: [
+        { term: "kommunikáció", def: "Egy gondolat vagy üzenet átadása másoknak szóban, írásban, képben, zenében vagy előadásban úgy, hogy megértsék." },
+        { term: "művészet", def: "Kreatív kifejezési forma, amely képzelőerővel és szépséggel ad át emberi üzeneteket." }
+      ],
+      originalHookTitle: "Eredeti módszer: UNITED klip elemzése + Művészeti műhely",
+      originalHookText: "A diákok kiválasztják kedvenc emberi jogukat, megnézik a UNITED videoklipet („Ez művészet? Van benne kommunikáció?”), majd 30 perces műhelymunkában feldolgozzák választott jogukat: rajz/festés, jelenetírás és előadás, vers, dal, esszé vagy plakát formájában.",
+      schedule: [
+        ["5 perc", "Megvitatás", "Melyik a kedvenc emberi jogod a 30 közül, és miért?"],
+        ["5 perc", "Kulcsszavak", "A „kommunikáció” és „művészet” fogalmak közös meghatározása."],
+        ["10 perc", "UNITED videoklip", "A UNITED klip megtekintése és elemzése (hogyan ad át békés üzenetet?)."],
+        ["30 perc", "Kreatív csoportmunka", "Alkotás választott műfajban (rajz, jelenet, vers, dal – vagy 2026-ban rövid videó / poszter)."],
+        ["5 perc", "Rendrakás", "Alkotások biztonságos összegyűjtése a X. bemutatóórára."]
+      ],
+      modern2026Note: "A hivatalos UNITED videoklip közvetlenül innen lejátszható! 2026-ban a klasszikus rajz/vers/színdarab kategóriák mellé felvehető az 1 perces mobilos kisvideó, digitális poszter (Canva) vagy mini-podcast is.",
+      video: { type: "mp4", url: "https://www.emberijogokert.hu/wp-content/uploads/fiatalok-az-emberi-jogokert-united-videoklip.mp4", title: "UNITED – Hivatalos videoklip" },
+      rightsRange: [],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti IX. foglalkozás – Kreatív terved: Melyik emberi jogot választanád, és milyen műfajban (plakát, jelenet, vers, dal, kisvideó) mutatnád be?",
+        placeholder: "Pl. 12. jog (magánélet) – 1 perces jelenet egy osztálychatről..."
+      }
+    },
+    {
+      id: 10,
+      roman: "X.",
+      duration: "60 perc",
+      range: "Bemutató & Oklevél",
+      title: "Emberi jogi bemutató",
+      color: "#059669",
+      goal: "Lehetőséget biztosítani a diákoknak alkotásaik megosztására szülők, tanárok és társak előtt, megerősítve a 30 jog ismeretét és ünnepélyesen átadva az Okleveleket.",
+      keywords: [
+        { term: "bemutató / kiállítás", def: "Közösségi alkalom, ahol a fiatalok megosztják emberi jogi alkotásaikat és üzeneteiket másokkal." }
+      ],
+      originalHookTitle: "Eredeti koreográfia: Váltakozó bemutatók + 30 jog közös felidézése + Oklevélátadás",
+      originalHookText: "A diákok és csapatok egymás után bemutatják a IX. foglalkozáson készült alkotásaikat (rajz, vers, jelenet, dal). Az eredeti kézikönyv különleges trükkje: 2–3 bemutató között egy-egy vállalkozó diák elmondja a 30 emberi jogot, hogy a vendégekben is rögzüljön! Az órát ünnepélyes oklevélátadás zárja.",
+      schedule: [
+        ["5 perc", "Tanulói felkészülés", "Kiállítótér berendezése, jelenetek és versek gyors főpróbája."],
+        ["40 perc", "A tanulók bemutatója", "Vendégek üdvözlése, alkotások előadása, közbeiktatva a 30 jog felelevenítésével."],
+        ["10 perc", "Ünnepélyes oklevélátadás", "Minden résztvevő név szerinti gratulációval veszi át program-oklevelét."],
+        ["5 perc", "Rendrakás", "Közös fotó (szülői hozzájárulással!) és teremrendezés."]
+      ],
+      modern2026Note: "Az Oklevél 2026-ban a „Mérés & Oklevél” fülről személyre szabottan azonnal nyomtatható, és a Diák Munkafüzet 22. oldalán is megtalálható!",
+      rightsRange: [],
+      interactivePrompt: {
+        type: "reveal",
+        question: "Eredeti X. foglalkozás – Miért érdemes szülőket, más osztályokat vagy az igazgatót is meghívni a bemutatóra?",
+        buttonLabel: "🎓 Pedagógusi indoklás megnyitása",
+        revealText: "Mert a tanulók így valódi közönség előtt élhetik meg, hogy a hangjuk és üzenetük számít – ez a belső megerősítés sokkal tartósabbá teszi az emberi jogi szemléletet, mint bármilyen írásbeli dolgozat."
+      }
+    },
+    {
+      id: 11,
+      roman: "XI.",
+      duration: "55 perc",
+      range: "Zárás & Mérés",
+      title: "Az emberi jogok sikeres alkalmazása",
+      color: "#047857",
+      goal: "Visszajelzéseket gyűjteni a teljes emberi jogi tanegység sikerességének felméréséhez (Előtte–Utána mérés és Sikerbeszámoló), valamint megerősíteni a tanulókat mint aktív emberi jogi támogatókat.",
+      keywords: [
+        { term: "siker", def: "Egy jó eredmény; egy nemes cél érdekében végzett munka eredményes befejezése és a közös teljesítmény öröme." }
+      ],
+      originalHookTitle: "Eredeti záró ív: Főfilm újranézése + Sikerbeszámoló + Záró kérdőív",
+      originalHookText: "A záró foglalkozáson a diákok újranézik „Az emberi jogok története” filmet – immár a 30 jog ismeretével, így teljesen új mélységben értik! Megbeszélik, hol tudtak már segíteni másoknak a program óta, megírják a „Tanuljunk meg összefogni – Sikerbeszámoló” fogalmazást (legalább 3 kérdésre válaszolva), és kitöltik a Záró tanulói kérdőívet (Post-Test).",
+      schedule: [
+        ["10 perc", "Filmvetítés (újranézés)", "„Az emberi jogok története / Mik az emberi jogok?” újbóli levetítése."],
+        ["15 perc", "A téma megvitatása", "Hol láttál jogsértést vagy tudtál segíteni? Beszéltél róla otthon a szüleiddel?"],
+        ["5 perc", "Kulcsszó", "A „siker” fogalmának közös megbeszélése."],
+        ["15 perc", "Sikerbeszámoló fogalmazás", "„Tanuljunk meg összefogni – Sikerbeszámoló” megírása (legalább 3 kérdés)."],
+        ["10 perc", "Záró kérdőív (Post-Test)", "Az előzetes felméréssel azonos tanulói kérdőív kitöltése a fejlődés méréséhez."]
+      ],
+      modern2026Note: "A Záró kérdőív és a Sikerbeszámoló ezen a felületen a „Mérés & Oklevél” fülön digitálisan is kitölthető, azonnali Előtte–Utána százalékos fejlődéssel és CSV/JSON exporttal!",
+      video: { type: "youtube", id: "w3lfABnEXGE", title: "Az emberi jogok története – Záró újranézés (9:30)" },
+      rightsRange: [],
+      interactivePrompt: {
+        type: "reflect",
+        question: "Eredeti XI. foglalkozás – Sikerbeszámoló: Sikerült már a program során egy helyzetet jobban kezelned vagy valakivel (szülővel, baráttal) elbeszélgetned az emberi jogokról?",
+        placeholder: "Írd le a saját sikertörténetedet..."
+      }
+    }
   ]
 };
