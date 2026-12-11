@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fiatalok az Emberi Jogokért 2026 – Interaktív E-Learning (Pilot)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== PILOT LOGIN GATE (admin / 12345678) ==================== -->
+  <section id="loginGate" class="login-gate" aria-label="Zárt pilot belépés">
+    <div class="login-card">
+      <div class="login-visual">
+        <img src="assets/hero_youth_rights.jpg" alt="Magyar fiatalok a napfelkeltében">
+        <div class="login-visual-top">
+          <span class="pilot-pill">🔒 Zárt Pilot Előnézet · 2026</span>
+        </div>
+        <div class="login-visual-bottom">
+          <h1>30 Emberi Jog.<br>6 Élményalapú Tanóra.<br>Mai Magyar Valóság.</h1>
+          <p>Egy Toleránsabb Világért Alapítvány – Fiatalok az Emberi Jogokért Magyarország hivatalos standardjai alapján, 21. századi mobilbarát oktatófelületen.</p>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <div class="brand-mark">
+          <div class="brand-icon" aria-hidden="true">🕊️</div>
+          <div>
+            <div class="brand-text-title">Fiatalok az Emberi Jogokért</div>
+            <div class="brand-text-sub">Magyarország · Interaktív Pilot Platform</div>
+          </div>
+        </div>
+
+        <h2>Bejelentkezés a tesztfelületre</h2>
+        <p class="login-subtitle">Ez az e-learning felület jelenleg zárt szakmai és pilot megtekintés alatt áll, nyilvános regisztráció nélkül.</p>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="loginUser">Felhasználónév</label>
+            <input id="loginUser" class="text-input" type="text" placeholder="pl. admin" required autofocus>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="loginPass">Jelszó</label>
+            <input id="loginPass" class="text-input" type="password" placeholder="••••••••" required>
+          </div>
+          <div id="loginError" class="login-error hidden" role="alert">
+            Hibás felhasználónév vagy jelszó. Kérjük, ellenőrizze a pilot belépési adatokat!
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Belépés a tananyagba →</button>
+        </form>
+
+        <div class="login-notice">
+          <strong>Pilot megjegyzés megrendelőknek és tesztelőknek:</strong> A felület mobilra optimalizált, azonnali tanulási visszajelzést (Előtte–Utána mérés) ad, és tartalmazza a teljes nyomtatható Diák Munkafüzetet, Pedagógus Kézikönyvet és a 30 kivágható kártyát is.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN E-LEARNING APPLICATION ==================== -->
+  <div id="appShell" class="hidden">
+    <header class="top-header">
+      <div class="top-header-inner">
+        <div class="brand-mark" style="margin-bottom:0; cursor:pointer;" onclick="EJApp.navigate('home')">
+          <div class="brand-icon" aria-hidden="true">🕊️</div>
+          <div>
+            <div class="brand-text-title">Emberi Jogok 2026</div>
+            <div class="brand-text-sub">Fiatalok az Emberi Jogokért · Pilot</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Fő navigáció">
+          <button class="nav-tab" data-view="home" onclick="EJApp.navigate('home')">🏠 Főoldal</button>
+          <button class="nav-tab" data-view="lessons" onclick="EJApp.navigate('lessons')">📚 6 Tanóra</button>
+          <button class="nav-tab" data-view="rights" onclick="EJApp.navigate('rights')">🎬 30 Jog & Videók</button>
+          <button class="nav-tab" data-view="assessment" onclick="EJApp.navigate('assessment')">📊 Mérés & Oklevél</button>
+          <button class="nav-tab" data-view="teacher" onclick="EJApp.navigate('teacher')">👩‍🏫 Tanári & Nyomtatás</button>
+        </nav>
+
+        <div class="header-actions">
+          <span id="xpBadge" class="xp-pill" title="Gyűjtött tanulási pontok">⭐ 0 pont</span>
+          <button class="btn btn-ghost btn-sm" onclick="EJApp.logout()" title="Kijelentkezés">Kilépés</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content" aria-live="polite"></main>
+
+    <!-- Mobile Thumb-Zone Bottom Navigation (Refero Mobile EdTech Pattern) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobil navigáció">
+      <button class="mob-tab" data-view="home" onclick="EJApp.navigate('home')">
+        <span class="mob-icon">🏠</span><span>Főoldal</span>
+      </button>
+      <button class="mob-tab" data-view="lessons" onclick="EJApp.navigate('lessons')">
+        <span class="mob-icon">📚</span><span>6 Óra</span>
+      </button>
+      <button class="mob-tab" data-view="rights" onclick="EJApp.navigate('rights')">
+        <span class="mob-icon">🎬</span><span>30 Jog</span>
+      </button>
+      <button class="mob-tab" data-view="assessment" onclick="EJApp.navigate('assessment')">
+        <span class="mob-icon">📊</span><span>Mérés</span>
+      </button>
+      <button class="mob-tab" data-view="teacher" onclick="EJApp.navigate('teacher')">
+        <span class="mob-icon">👩‍🏫</span><span>Tanári</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL FOR 30 RIGHTS & VIDEOS ==================== -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) EJApp.closeModal()">
+    <div id="modalSheet" class="modal-sheet"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
