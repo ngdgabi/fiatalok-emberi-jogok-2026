@@ -339,6 +339,7 @@ window.EJ_DATA = {
       title: "Alapok és emberi méltóság",
       subtitle: "Mi az az emberi jog, honnan ered, és hogyan véd minket a mindennapokban?",
       color: "#2563EB",
+      image: "assets/lesson1_dignity.jpg",
       goals: [
         "Megérted, mit jelent az emberi jog (születésnél fogva jár, mindenkinek, elidegeníthetetlen).",
         "Megismered az 1948-as ENSZ Emberi Jogok Egyetemes Nyilatkozatának történetét.",
@@ -387,6 +388,7 @@ window.EJ_DATA = {
       title: "Jogbiztonság és igazságosság",
       subtitle: "Tény ≠ Következtetés, Gyanú ≠ Bizonyíték – hogyan működik a tisztességes eljárás?",
       color: "#0D9488",
+      image: "assets/lesson2_justice.jpg",
       goals: [
         "Megkülönbözteted a tényeket a feltételezésektől és a gyanút a bizonyítéktól.",
         "Átéled egy mini-tárgyaláson keresztül, miért életbevágó az ártatlanság vélelme (11. jog).",
@@ -414,6 +416,7 @@ window.EJ_DATA = {
       title: "Magánélet, szabadság és lelkiismeret",
       subtitle: "Hol húzódik a határ a saját szabadságod, mások jogai és a szülői felelősség között?",
       color: "#7C3AED",
+      image: "assets/lesson3_privacy.jpg",
       goals: [
         "Megérted a magánélet, tulajdon, szabad mozgás és lelkiismereti szabadság értékét (12–18. jog).",
         "Reálisan különbséget teszel jogsértés és gondoskodó szülői felelősség között.",
@@ -464,6 +467,7 @@ window.EJ_DATA = {
       title: "Vélemény, közösség és emberhez méltó élet",
       subtitle: "Hogyan egyensúlyozzunk a szólásszabadság, a demokrácia és az alapszükségletek között?",
       color: "#EA580C",
+      image: "assets/lesson4_society.jpg",
       goals: [
         "Különbséget teszel a véleményszabadság és a bántó/gyűlölködő beszéd között (19. jog).",
         "Kipróbálod a 100 pontos társadalomtervezőt – megtapasztalod, miért függ össze minden szociális jog (22–25. jog).",
@@ -488,6 +492,7 @@ window.EJ_DATA = {
       title: "Oktatás, kultúra és felelősség",
       subtitle: "Miért dől össze az egész sor, ha egyetlen emberi jogot kiveszünk? – Az emberi jogi dominó",
       color: "#D97706",
+      image: "assets/lesson5_domino.jpg",
       goals: [
         "Megérted az oktatás (26. jog) és a kulturális/szerzői jogok (27. jog) modern digitális jelentőségét.",
         "Látod az emberi jogok összefüggését: ha sérül az egyik, dominóként borulhat a többi.",
@@ -545,6 +550,7 @@ window.EJ_DATA = {
       title: "Emberi jogok a mindennapokban",
       subtitle: "6 valós magyar fiatalokat érintő helyzet + „Jog vagy nem jog?” villámpróba + UNITED zárás",
       color: "#059669",
+      image: "assets/lesson6_united.jpg",
       goals: [
         "Átlátod mind a 30 emberi jogot és tudod alkalmazni őket a saját hétköznapjaidban.",
         "Különbséget teszel valódi emberi jog és tévhit között a 10 állításos villámpróbán.",
@@ -828,25 +834,96 @@ window.EJ_DATA = {
     }
   ],
 
+  photoStories: [
+    {
+      id: "ps1",
+      tag: "Iskola & Online · 1., 12., 26. jog",
+      title: "Közös munka az iskolai könyvtárban",
+      image: "assets/photo_school_chat.jpg",
+      caption: "Egy új osztálytárs is csatlakozik a csoportmunkához, de valaki kínos képet készítene róla a chatbe.",
+      question: "Melyik két emberi jog védi leginkább a biztonságos, tiszteletteljes iskolai és online légkört?",
+      options: [
+        "12. jog (Magánélet) + 26. jog (Oktatáshoz való jog) + 5. jog (Megalázás tilalma)",
+        "Csak a 15. jog (Állampolgárság)",
+        "Az online fotózásra egyetlen emberi jog sem vonatkozik"
+      ],
+      correct: 0,
+      explain: "Pontos! Az iskola és a diákcsoport digitális tere is közös tér: engedély nélkül senkit nem fotózunk le, és mindenkinek joga van nyugodtan tanulni."
+    },
+    {
+      id: "ps2",
+      tag: "Diákmunka · 4., 23., 24. jog",
+      title: "Nyári diákmunka egy budapesti könyveskávézóban",
+      image: "assets/photo_youth_work.jpg",
+      caption: "A 17 éves Nóri nyári diákmunkát vállal. A munkáltató írásos szerződést ad, pontosan fizet, és betartja a pihenőidőt.",
+      question: "Miért fontos ez a példa a magyar fiataloknak a 23–24. jog alapján?",
+      options: [
+        "Mert Magyarországon kiskorú diákmunkánál kötelező az írásos szerződés, a tisztességes bér, a szülői hozzájárulás és az éjszakai műszak tilalma.",
+        "Mert 18 év alatt egyáltalán nem szabad dolgozni, még nyáron sem.",
+        "Mert diákmunkánál a pihenőidő nem számít."
+      ],
+      correct: 0,
+      explain: "Remek! A 23. jog (munkához és tisztességes feltételekhez való jog) és a 24. jog (pihenés) megvéd a kizsákmányolástól."
+    },
+    {
+      id: "ps3",
+      tag: "Család & Bizalom · 3., 12., 13. jog",
+      title: "Őszinte beszélgetés a családi asztalnál",
+      image: "assets/photo_family_talk.jpg",
+      caption: "Egy 15 éves fiatal este buliba szeretne menni; a szüleivel közösen egyeztetik a hazaérkezést és a biztonságos hazautat.",
+      question: "Mit üzen a 2026-os magyar tananyag a jogok és a szülői felelősség kapcsolatáról?",
+      options: [
+        "A jogok a biztonsággal és felelős szülői iránymutatással együtt működnek – a párbeszéd és bizalom védi a fiatalt.",
+        "Minden szülői kérés automatikusan emberi jogi sértés.",
+        "A kamaszoknak nincs joguk elmondani a véleményüket otthon."
+      ],
+      correct: 0,
+      explain: "Így van! A 19. jog alapján szabadon elmondhatod az érveidet, miközben a szülői gondoskodás a biztonságodat (3. jog) védi."
+    },
+    {
+      id: "ps4",
+      tag: "Közösség & Felelősség · 20., 21., 29. jog",
+      title: "Közös faültetés és parkszépítés a kerületben",
+      image: "assets/photo_community_action.jpg",
+      caption: "Magyar középiskolások önkéntes közösségi akciót szerveznek a környékbeli park felújítására.",
+      question: "Melyik emberi jogok kelnek életre ebben a jelenetben?",
+      options: [
+        "20. jog (Békés egyesülés), 21. jog (Részvétel a közügyekben) és 29. jog (Felelősség a közösségért)!",
+        "4. jog (Kényszermunka)",
+        "9. jog (Jogtalan letartóztatás)"
+      ],
+      correct: 0,
+      explain: "Telitalálat! A 29. jog szellemében a jogok nemcsak védenek minket, hanem erőt adnak egy jobb, élhetőbb közösség építéséhez is."
+    }
+  ],
+
   hungarianHelpMap: [
     {
       name: "Kék Vonal Gyermekkrízis Alapítvány",
       contact: "116-111 (ingyenes, 0–24, névtelen) · kek-vonal.hu",
+      url: "https://kek-vonal.hu/",
+      logo: "assets/logos/kek-vonal.svg",
       desc: "Bármilyen baj, iskolai zaklatás, online bántalmazás, családi konfliktus vagy lelki nehézség esetén fiataloknak – telefonon és chaten is."
     },
     {
       name: "Iskolai segítő hálózat",
       contact: "Osztályfőnök · Iskolapszichológus · Iskolai szociális segítő · DÖK",
+      url: "https://www.emberijogokert.hu/jogsegelyszolgalat/",
+      logoType: "school",
       desc: "Első helyi kapcsolódási pont az iskolai konfliktusok, bántalmazás és igazságtalanságok rendezéséhez."
     },
     {
       name: "Alapvető Jogok Biztosának Hivatala (Ombudsman)",
       contact: "ajbh.hu · Gyermekjogi projekt",
+      url: "https://www.ajbh.hu/",
+      logo: "assets/logos/ajbh-icon.png",
       desc: "Hivatalos állampolgári és gyermekjogi jogorvoslat alapvető jogok sérelme esetén."
     },
     {
       name: "Fiatalok az Emberi Jogokért Magyarország",
       contact: "emberijogokert.hu · jogsegelyszolgalat",
+      url: "https://www.emberijogokert.hu/",
+      logo: "assets/logos/yhri-icon.png",
       desc: "Ingyenes oktatóanyagok, 30 kisfilm, pedagógus képzések és emberi jogi tájékoztatás."
     }
   ],

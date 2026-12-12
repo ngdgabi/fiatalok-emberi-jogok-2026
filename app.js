@@ -48,6 +48,37 @@
   let l5DominoIdx = 0;
   let l6CaseAnswers = {};
   let l6QuickAnswers = {};
+  let photoStoryAnswers = {};
+
+  const ORIG11_IMAGES = {
+    1: "assets/hero_youth_rights.jpg",
+    2: "assets/photo_community_action.jpg",
+    3: "assets/lesson1_dignity.jpg",
+    4: "assets/photo_school_chat.jpg",
+    5: "assets/lesson2_justice.jpg",
+    6: "assets/lesson3_privacy.jpg",
+    7: "assets/lesson4_society.jpg",
+    8: "assets/lesson5_domino.jpg",
+    9: "assets/lesson6_united.jpg",
+    10: "assets/student_workbook_cover.jpg",
+    11: "assets/teacher_guide_cover.jpg"
+  };
+
+  const BRAND_SVGS = {
+    youtube: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.2" fill="#FF0000"/><path d="M10 8.8l5.6 3.2-5.6 3.2V8.8z" fill="#fff"/></svg>`,
+    facebook: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.1 12.8l.4-2.5h-2.4V8.7c0-.7.3-1.4 1.4-1.4h1.1V5.2s-1-.2-1.9-.2c-2 0-3.2 1.2-3.2 3.3v2H8.3v2.5h2.2V19h2.6v-6.2h2z" fill="#fff"/></svg>`,
+    school: `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5z" fill="#1E40AF"/><path d="M6 10.5v5.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-5.2l-6 3-6-3z" fill="#0D9488"/></svg>`,
+    un: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#009EDB"/><circle cx="12" cy="11.5" r="5.5" fill="none" stroke="#fff" stroke-width="1.3"/><ellipse cx="12" cy="11.5" rx="2.7" ry="5.5" fill="none" stroke="#fff" stroke-width="1.2"/><line x1="6.5" y1="11.5" x2="17.5" y2="11.5" stroke="#fff" stroke-width="1.2"/></svg>`
+  };
+
+  function brandLink(url, label, kind) {
+    let icon = "";
+    if (kind === "youtube") icon = BRAND_SVGS.youtube;
+    else if (kind === "facebook") icon = BRAND_SVGS.facebook;
+    else if (kind === "un") icon = BRAND_SVGS.un;
+    else if (kind === "yhri") icon = `<img src="assets/logos/yhri-icon.png" alt="Fiatalok az Emberi Jogokért">`;
+    return `<a class="inline-brand-link" href="${url}" target="_blank" rel="noopener">${icon}<span>${esc(label)}</span><span>↗</span></a>`;
+  }
 
   function loadState() {
     try {
@@ -180,8 +211,8 @@
             <span class="chip">🇭🇺 2026 Magyar Ifjúsági Kiadás</span>
             <span class="chip chip-teal">YHRI Standard</span>
           </div>
-          <h1>Ismerd meg a 30 emberi jogodat – a saját valóságodban!</h1>
-          <p>6 interaktív tanóra, 30 hivatalos magyar kisfilm, valós iskolai és digitális esetek, valamint azonnali tudásmérés (Előtte–Utána visszajelzés).</p>
+          <h1>Ismerd meg a <mark class="hl-mark">30 emberi jogodat</mark> – a saját valóságodban!</h1>
+          <p>6 interaktív tanóra, 30 hivatalos magyar kisfilm, valós budapesti és iskolai fotóhelyzetek, valamint azonnali tudásmérés (Előtte–Utána visszajelzés).</p>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--bg); padding:12px 14px; border-radius:12px; border:1px solid var(--border);">
             <input id="homeStudentName" class="text-input" style="flex:1; min-width:170px; padding:9px 12px;" placeholder="Neved (az oklevélhez)" value="${esc(state.studentName)}" onchange="EJApp.setProfile('studentName', this.value)">
@@ -239,8 +270,9 @@
           <div class="video-frame">
             <iframe src="https://www.youtube-nocookie.com/embed/${EJ_DATA.meta.mainHistoryVideoId}?rel=0" title="Mik az emberi jogok?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
-          <div style="margin-top:10px; font-size:13px;">
-            <a href="https://www.youtube.com/watch?v=${EJ_DATA.meta.mainHistoryVideoId}" target="_blank" rel="noopener">Megnyitás YouTube-on ↗</a>
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+            ${brandLink(`https://www.youtube.com/watch?v=${EJ_DATA.meta.mainHistoryVideoId}`, "Megnyitás YouTube-on", "youtube")}
+            ${brandLink("https://www.un.org/en/about-us/universal-declaration-of-human-rights", "ENSZ 1948 forrás", "un")}
           </div>
         </div>
 
@@ -251,10 +283,38 @@
           <div class="video-frame">
             <video controls playsinline preload="metadata" src="${EJ_DATA.meta.unitedVideoUrl}"></video>
           </div>
-          <div style="margin-top:10px; font-size:13px;">
-            <a href="https://www.emberijogokert.hu/united-videoklip/" target="_blank" rel="noopener">Forrás: emberijogokert.hu ↗</a>
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+            ${brandLink("https://www.emberijogokert.hu/united-videoklip/", "emberijogokert.hu", "yhri")}
+            ${brandLink("https://www.facebook.com/fiatalokazemberijogokert/", "Közösség a Facebookon", "facebook")}
           </div>
         </div>
+      </section>
+
+      <div class="section-header">
+        <div>
+          <span class="chip chip-amber" style="margin-bottom:6px;">📸 Valós magyar életképek · Kattints és dönts!</span>
+          <h2 class="section-title">Mai magyar valóság – Interaktív fotóhelyzetek</h2>
+          <p class="section-sub">Kattints bármelyik fotóra a gyors emberi jogi kihíváshoz (+15 pont / eset)!</p>
+        </div>
+      </div>
+
+      <section class="photo-story-grid">
+        ${(EJ_DATA.photoStories || []).map((ps) => {
+          const solved = photoStoryAnswers[ps.id] !== undefined;
+          return `
+            <article class="photo-story-card" onclick="EJApp.openPhotoStory('${ps.id}')">
+              <div class="photo-story-img">
+                <img src="${ps.image}" alt="${esc(ps.title)}" loading="lazy">
+                <span class="photo-story-cta">${solved ? "✓ Megoldva" : "▶ Kihívás"}</span>
+              </div>
+              <div class="photo-story-content">
+                <span style="font-size:11.5px; font-weight:800; color:var(--primary-bright);">${esc(ps.tag)}</span>
+                <strong style="font-size:14.5px; line-height:1.25;">${esc(ps.title)}</strong>
+                <span style="font-size:12.5px; color:var(--ink-secondary);">${esc(ps.caption.slice(0, 74))}…</span>
+              </div>
+            </article>
+          `;
+        }).join("")}
       </section>
 
       <div class="section-header">
@@ -286,17 +346,19 @@
   function renderLessonCard(l) {
     const done = state.completedLessons.includes(l.id);
     return `
-      <article class="lesson-card card-interactive" onclick="EJApp.navigate('lessons', { lessonId: ${l.id} })">
-        <div class="lesson-accent-bar" style="background:${l.color};"></div>
-        <div class="lesson-meta-row">
-          <span class="chip" style="background:${l.color}18; color:${l.color};">${l.id}. tanóra · ${l.range}</span>
-          <span class="status-badge ${done ? "status-done" : "status-open"}">${done ? "✓ Teljesítve" : l.duration}</span>
+      <article class="lesson-card lesson-card-visual card-interactive" onclick="EJApp.navigate('lessons', { track: 'modern6', lessonId: ${l.id} })">
+        <div class="lesson-card-cover">
+          <img src="${l.image || "assets/hero_youth_rights.jpg"}" alt="${esc(l.title)}" loading="lazy">
+          <span class="lesson-cover-badge" style="color:${l.color};">${l.id}. tanóra · ${l.range}</span>
+          <span class="lesson-cover-status ${done ? "done" : ""}">${done ? "✓ Teljesítve" : `⏱️ ${l.duration}`}</span>
         </div>
-        <h3 style="font-size:18px;">${esc(l.title)}</h3>
-        <p style="font-size:14px; color:var(--ink-secondary); margin:0; flex:1;">${esc(l.subtitle)}</p>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); font-size:13.5px; font-weight:700; color:${l.color};">
-          <span>Belépés az órába</span>
-          <span>→</span>
+        <div class="lesson-card-body">
+          <h3 style="font-size:18px;">${esc(l.title)}</h3>
+          <p style="font-size:13.8px; color:var(--ink-secondary); margin:0; flex:1;">${esc(l.subtitle)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); font-size:13.5px; font-weight:700; color:${l.color};">
+            <span>Belépés az órába</span>
+            <span>→</span>
+          </div>
         </div>
       </article>
     `;
@@ -362,21 +424,24 @@
 
   function renderOriginal11Card(s) {
     const done = (state.completedOriginal11 || []).includes(s.id);
+    const img = ORIG11_IMAGES[s.id] || "assets/hero_youth_rights.jpg";
     return `
-      <article class="lesson-card card-interactive" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id} })">
-        <div class="lesson-accent-bar" style="background:${s.color};"></div>
-        <div class="lesson-meta-row">
-          <span class="original-tag">🏛️ Eredeti ${s.roman} alkalom · ${esc(s.range)}</span>
-          <span class="status-badge ${done ? "status-done" : "status-open"}">${done ? "✓ Teljesítve" : esc(s.duration)}</span>
+      <article class="lesson-card lesson-card-visual card-interactive" onclick="EJApp.navigate('lessons', { track: 'original11', originalId: ${s.id} })">
+        <div class="lesson-card-cover">
+          <img src="${img}" alt="${esc(s.title)}" loading="lazy">
+          <span class="lesson-cover-badge" style="background:#FEF3C7; color:#92400E;">🏛️ Eredeti ${s.roman} · ${esc(s.range)}</span>
+          <span class="lesson-cover-status ${done ? "done" : ""}">${done ? "✓ Teljesítve" : esc(s.duration)}</span>
         </div>
-        <h3 style="font-size:18px;">${s.roman} foglalkozás: ${esc(s.title)}</h3>
-        <p style="font-size:13.5px; color:var(--ink-secondary); margin:0; flex:1;">${esc(s.goal)}</p>
-        <div style="font-size:12.5px; color:var(--ink-muted); background:var(--bg); padding:8px 10px; border-radius:8px;">
-          <strong>Klasszikus elem:</strong> ${esc(s.originalHookTitle)}
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); font-size:13.5px; font-weight:700; color:${s.color};">
-          <span>Foglalkozás megnyitása</span>
-          <span>→</span>
+        <div class="lesson-card-body">
+          <h3 style="font-size:17.5px;">${s.roman} foglalkozás: ${esc(s.title)}</h3>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0; flex:1;">${esc(s.goal)}</p>
+          <div style="font-size:12.5px; color:var(--ink-muted); background:var(--bg); padding:8px 10px; border-radius:8px;">
+            <strong>Klasszikus elem:</strong> ${esc(s.originalHookTitle)}
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); font-size:13.5px; font-weight:700; color:${s.color};">
+            <span>Foglalkozás megnyitása</span>
+            <span>→</span>
+          </div>
         </div>
       </article>
     `;
@@ -448,23 +513,30 @@
         <span style="font-size:12.5px; color:#92400E; font-weight:700;">Dr. Mary Shuttleworth &amp; Michele Kirkland · 2026-os modernizált kiadás</span>
       </div>
 
-      <section class="card" style="margin-bottom:20px; border-top:6px solid ${s.color};">
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <span class="chip" style="background:${s.color}18; color:${s.color};">${s.roman} foglalkozás · ${esc(s.range)}</span>
-          <span class="chip chip-amber">⏱️ Eredeti időkeret: ${esc(s.duration)}</span>
-          ${done ? `<span class="chip chip-emerald">✓ Teljesítve</span>` : ""}
+      <section class="lesson-detail-hero">
+        <div class="lesson-detail-banner">
+          <img src="${ORIG11_IMAGES[s.id] || "assets/hero_youth_rights.jpg"}" alt="${esc(s.title)}">
+          <div class="lesson-detail-banner-overlay">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="pilot-pill" style="background:rgba(180,83,9,0.88);">🏛️ Eredeti ${s.roman} foglalkozás · ${esc(s.range)}</span>
+              <span class="pilot-pill">⏱️ ${esc(s.duration)}</span>
+              ${done ? `<span class="pilot-pill" style="background:rgba(5,150,105,0.88);">✓ Teljesítve</span>` : ""}
+            </div>
+            <h1>${s.roman} foglalkozás: ${esc(s.title)}</h1>
+          </div>
         </div>
-        <h1 style="font-size:27px; margin-bottom:10px;">${s.roman} foglalkozás: ${esc(s.title)}</h1>
-        <p style="font-size:15px; color:var(--ink-secondary); margin-bottom:16px;"><strong>Eredeti cél:</strong> ${esc(s.goal)}</p>
+        <div style="padding:22px 24px;">
+          <p style="font-size:15px; color:var(--ink-secondary); margin-bottom:16px;"><strong>Eredeti cél:</strong> ${esc(s.goal)}</p>
 
-        <div style="background:var(--amber-soft); border-left:4px solid var(--amber); padding:15px; border-radius:12px; margin-bottom:16px;">
-          <strong style="display:block; color:#92400E; margin-bottom:4px;">📖 ${esc(s.originalHookTitle)}</strong>
-          <p style="margin:0; font-size:14.5px; color:var(--ink);">${esc(s.originalHookText)}</p>
-        </div>
+          <div style="background:var(--amber-soft); border-left:4px solid var(--amber); padding:15px; border-radius:12px; margin-bottom:16px;">
+            <strong style="display:block; color:#92400E; margin-bottom:4px;">📖 ${esc(s.originalHookTitle)}</strong>
+            <p style="margin:0; font-size:14.5px; color:var(--ink);">${esc(s.originalHookText)}</p>
+          </div>
 
-        <div style="background:var(--teal-soft); border-left:4px solid var(--teal); padding:14px; border-radius:12px;">
-          <strong style="display:block; color:#0F766E; margin-bottom:4px;">✨ 2026-os modernizált adaptáció</strong>
-          <p style="margin:0; font-size:14px; color:var(--ink-secondary);">${esc(s.modern2026Note)}</p>
+          <div style="background:var(--teal-soft); border-left:4px solid var(--teal); padding:14px; border-radius:12px;">
+            <strong style="display:block; color:#0F766E; margin-bottom:4px;">✨ 2026-os modernizált adaptáció</strong>
+            <p style="margin:0; font-size:14px; color:var(--ink-secondary);">${esc(s.modern2026Note)}</p>
+          </div>
         </div>
       </section>
 
@@ -550,24 +622,31 @@
         </div>
       </div>
 
-      <section class="card" style="margin-bottom:20px; border-top:6px solid ${l.color};">
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <span class="chip" style="background:${l.color}18; color:${l.color};">${l.id}. tanóra · ${l.range}</span>
-          <span class="chip chip-amber">⏱️ ${l.duration}</span>
-          ${done ? `<span class="chip chip-emerald">✓ Teljesítve</span>` : ""}
+      <section class="lesson-detail-hero">
+        <div class="lesson-detail-banner">
+          <img src="${l.image || "assets/hero_youth_rights.jpg"}" alt="${esc(l.title)}">
+          <div class="lesson-detail-banner-overlay">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="pilot-pill">${l.id}. tanóra · ${l.range}</span>
+              <span class="pilot-pill">⏱️ ${l.duration}</span>
+              ${done ? `<span class="pilot-pill" style="background:rgba(5,150,105,0.85);">✓ Teljesítve</span>` : ""}
+            </div>
+            <h1>${esc(l.title)}</h1>
+          </div>
         </div>
-        <h1 style="font-size:28px; margin-bottom:8px;">${esc(l.title)}</h1>
-        <p style="color:var(--ink-secondary); font-size:15.5px; margin-bottom:16px;">${esc(l.subtitle)}</p>
+        <div style="padding:22px 24px;">
+          <p style="color:var(--ink-secondary); font-size:15.5px; margin-bottom:16px;">${esc(l.subtitle)}</p>
 
-        <div style="background:var(--bg); padding:16px; border-radius:12px; border-left:4px solid ${l.color}; margin-bottom:16px;">
-          <strong style="display:block; margin-bottom:4px; color:${l.color};">💡 Az óra kulcsüzenete</strong>
-          <span>${esc(l.keyMessage)}</span>
+          <div style="background:var(--bg); padding:16px; border-radius:12px; border-left:4px solid ${l.color}; margin-bottom:16px;">
+            <strong style="display:block; margin-bottom:4px; color:${l.color};">💡 Az óra kulcsüzenete</strong>
+            <span>${esc(l.keyMessage)}</span>
+          </div>
+
+          <strong style="display:block; font-size:14px; margin-bottom:6px;">Tanulási célok:</strong>
+          <ul style="margin:0; padding-left:20px; color:var(--ink-secondary); font-size:14.5px;">
+            ${l.goals.map((g) => `<li style="margin-bottom:4px;">${esc(g)}</li>`).join("")}
+          </ul>
         </div>
-
-        <strong style="display:block; font-size:14px; margin-bottom:6px;">Tanulási célok:</strong>
-        <ul style="margin:0; padding-left:20px; color:var(--ink-secondary); font-size:14.5px;">
-          ${l.goals.map((g) => `<li style="margin-bottom:4px;">${esc(g)}</li>`).join("")}
-        </ul>
       </section>
 
       ${featuredHtml}
@@ -716,6 +795,9 @@
       return `
         <span class="chip chip-violet" style="margin-bottom:10px;">🧭 Határhelyzetek (12–18. jog)</span>
         <h2 style="font-size:21px; margin-bottom:8px;">Jogsértés vagy felelős szülői/közösségi határ?</h2>
+        <div class="scenario-photo-banner">
+          <img src="assets/photo_family_talk.jpg" alt="Családi beszélgetés és bizalom">
+        </div>
         <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:16px;">Elemezd a 4 mai magyar kamasz helyzetet – azonnal látod a visszajelzést!</p>
         ${l.boundaryCases.map((c, idx) => {
           const picked = l3Answers[idx];
@@ -1049,7 +1131,7 @@
       </div>
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; border-top:1px solid var(--border);">
-        <a href="${EJ_DATA.meta.videosPage}" target="_blank" rel="noopener" style="font-size:13px;">Hivatalos forrás: emberijogokert.hu ↗</a>
+        ${brandLink(EJ_DATA.meta.videosPage, "Hivatalos forrás: emberijogokert.hu", "yhri")}
         <div style="display:flex; gap:8px;">
           ${num > 1 ? `<button class="btn btn-secondary btn-sm" onclick="EJApp.openRightModal(${num - 1})">← ${num - 1}. jog</button>` : ""}
           ${num < 30 ? `<button class="btn btn-primary btn-sm" onclick="EJApp.openRightModal(${num + 1})">${num + 1}. jog →</button>` : ""}
@@ -1058,6 +1140,51 @@
     `;
     document.getElementById("modalBackdrop").classList.remove("hidden");
     if (currentView === "rights" || currentView === "lessons") render();
+  }
+
+  function openPhotoStory(psId) {
+    const ps = (EJ_DATA.photoStories || []).find((x) => x.id === psId);
+    if (!ps) return;
+    const picked = photoStoryAnswers[psId];
+    const answered = picked !== undefined;
+    const isOk = picked === ps.correct;
+
+    const sheet = document.getElementById("modalSheet");
+    sheet.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <span class="chip chip-amber">📸 Interaktív fotóhelyzet · ${esc(ps.tag)}</span>
+        <button class="btn btn-ghost btn-sm" onclick="EJApp.closeModal()">✕ Bezárás</button>
+      </div>
+      <div style="border-radius:14px; overflow:hidden; margin-bottom:14px; border:1px solid var(--border);">
+        <img src="${ps.image}" alt="${esc(ps.title)}" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+      </div>
+      <h2 style="font-family:var(--font-serif); font-size:22px; margin-bottom:6px;">${esc(ps.title)}</h2>
+      <p style="font-size:14.5px; color:var(--ink-secondary); margin-bottom:14px;">${esc(ps.caption)}</p>
+      <p style="font-weight:700; font-size:15px; margin-bottom:12px;">${esc(ps.question)}</p>
+
+      <div>
+        ${ps.options.map((opt, oi) => {
+          let cls = "quiz-option";
+          if (answered) {
+            if (oi === ps.correct) cls += " selected-correct";
+            else if (oi === picked) cls += " selected-wrong";
+          }
+          return `
+            <button class="${cls}" ${answered ? "disabled" : ""} onclick="EJApp.answerPhotoStory('${ps.id}', ${oi})">
+              <span class="quiz-option-letter">${String.fromCharCode(65 + oi)}</span>
+              <span>${esc(opt)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${answered ? `
+        <div class="feedback-panel ${isOk ? "feedback-correct" : "feedback-wrong"}">
+          <strong>${isOk ? "✅ Kiváló felismerés! (+15 pont)" : "💡 Nézzük együtt:"}</strong> ${esc(ps.explain)}
+        </div>
+      ` : ""}
+    `;
+    document.getElementById("modalBackdrop").classList.remove("hidden");
   }
 
   function closeModal() {
@@ -1322,8 +1449,9 @@
           <div class="video-frame">
             <iframe src="https://www.youtube-nocookie.com/embed/${EJ_DATA.meta.childProtectionVideoId}?rel=0" title="Gyermekvédelem a jelzésen túl" allowfullscreen loading="lazy"></iframe>
           </div>
-          <div style="margin-top:10px; font-size:13px;">
-            <a href="https://www.youtube.com/watch?v=${EJ_DATA.meta.childProtectionVideoId}" target="_blank" rel="noopener">Megnyitás YouTube-on ↗</a>
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+            ${brandLink(`https://www.youtube.com/watch?v=${EJ_DATA.meta.childProtectionVideoId}`, "Megnyitás YouTube-on", "youtube")}
+            ${brandLink("https://www.facebook.com/fiatalokazemberijogokert/", "Fiatalok az Emberi Jogokért Facebook", "facebook")}
           </div>
         </div>
 
@@ -1332,11 +1460,19 @@
           <h3 style="font-size:19px; margin-bottom:12px;">Hová fordulhat a diák és a pedagógus?</h3>
           <div style="display:grid; gap:12px;">
             ${EJ_DATA.hungarianHelpMap.map((h) => `
-              <div style="padding:12px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--border);">
-                <div style="font-weight:800; font-size:14.5px;">${esc(h.name)}</div>
-                <div style="font-size:13px; font-weight:700; color:var(--primary-bright); margin:2px 0;">${esc(h.contact)}</div>
-                <div style="font-size:13px; color:var(--ink-secondary);">${esc(h.desc)}</div>
-              </div>
+              <a class="partner-card-row" href="${h.url || "https://www.emberijogokert.hu/"}" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;">
+                <div class="partner-logo-box">
+                  ${h.logo
+                    ? `<img src="${h.logo}" alt="${esc(h.name)} logó">`
+                    : BRAND_SVGS.school
+                  }
+                </div>
+                <div style="flex:1;">
+                  <div style="font-weight:800; font-size:14.5px; color:var(--ink);">${esc(h.name)} <span style="font-size:12px; color:var(--primary-bright);">↗</span></div>
+                  <div style="font-size:13px; font-weight:700; color:var(--primary-bright); margin:2px 0;">${esc(h.contact)}</div>
+                  <div style="font-size:13px; color:var(--ink-secondary);">${esc(h.desc)}</div>
+                </div>
+              </a>
             `).join("")}
           </div>
         </div>
@@ -1358,7 +1494,17 @@
   window.EJApp = {
     navigate,
     openRightModal,
+    openPhotoStory,
     closeModal,
+
+    answerPhotoStory(psId, oi) {
+      const ps = (EJ_DATA.photoStories || []).find((x) => x.id === psId);
+      if (!ps) return;
+      photoStoryAnswers[psId] = oi;
+      if (oi === ps.correct) addXp(15);
+      openPhotoStory(psId);
+      render();
+    },
 
     logout() {
       sessionStorage.removeItem(AUTH_KEY);
